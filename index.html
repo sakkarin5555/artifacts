@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แผนเที่ยวเชียงราย 7 วัน · 19–25 ธ.ค. 2569</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f6f8f6;
+  --surface: #ffffff;
+  --surface-2: #eef3ef;
+  --ink: #132a23;
+  --muted: #546b63;
+  --line: #d9e4dd;
+  --land: #f3f6ef;
+  --water: #93cde4;
+  --road: #d6cdc0;
+  --accent: #147a5e;
+  --accent-soft: #e6f4ef;
+  --warn: #c83e37;
+  --warn-soft: #fdf0ef;
+  --gold: #d4940a;
+  --shadow: 0 2px 12px rgba(19, 42, 35, 0.06);
+  --radius: 16px;
+}
+:root[data-theme="dark"] {
+  --bg: #0c1512;
+  --surface: #13211c;
+  --surface-2: #1a2d27;
+  --ink: #e8f1ed;
+  --muted: #98b0a7;
+  --line: #274038;
+  --land: #101e19;
+  --water: #23586d;
+  --road: #384a43;
+  --accent: #34c298;
+  --accent-soft: rgba(52, 194, 152, 0.14);
+  --warn: #f26d66;
+  --warn-soft: rgba(242, 109, 102, 0.14);
+  --gold: #f5b935;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.32);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1512;
+    --surface: #13211c;
+    --surface-2: #1a2d27;
+    --ink: #e8f1ed;
+    --muted: #98b0a7;
+    --line: #274038;
+    --land: #101e19;
+    --water: #23586d;
+    --road: #384a43;
+    --accent: #34c298;
+    --accent-soft: rgba(52, 194, 152, 0.14);
+    --warn: #f26d66;
+    --warn-soft: rgba(242, 109, 102, 0.14);
+    --gold: #f5b935;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.32);
+  }
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.65 "Sarabun", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { margin: 0; line-height: 1.25; font-weight: 700; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 32px); }
+
+/* Top Hero */
+.hero {
+  background: linear-gradient(135deg, #103329 0%, #194b3d 65%, #1f5c4a 100%);
+  color: #f4faf7;
+  padding: 24px 0 28px;
+}
+.hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.14);
+}
+.hero-actions { display: flex; gap: 8px; }
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.24);
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.icon-btn:hover { background: rgba(255,255,255,0.2); }
+
+.hero h1 { font-size: clamp(26px, 4.2vw, 40px); letter-spacing: -0.01em; }
+.hero-desc {
+  margin: 8px 0 0;
+  max-width: 66ch;
+  color: rgba(244,250,247,0.88);
+  font-size: 16px;
+}
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.pill {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.13);
+}
+
+/* Interactive 7-day Strip */
+.strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 20px;
+}
+.day-chip {
+  text-align: left;
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 12px;
+  padding: 10px 11px;
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.12s, background 0.15s, border-color 0.15s;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.day-chip:hover { background: rgba(255,255,255,0.16); transform: translateY(-1px); }
+.day-chip.active {
+  background: #ffffff;
+  color: #103329;
+  border-color: #ffffff;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+.day-chip .d-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 15px;
+}
+.day-chip .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c);
+  flex-shrink: 0;
+}
+.day-chip .d-brief { font-size: 13px; opacity: 0.88; line-height: 1.3; }
+.day-chip .d-night {
+  margin-top: auto;
+  padding-top: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.95;
+}
+.day-chip.key-night { border-color: #ffd166; }
+
+/* Sticky Sub-nav */
+.subnav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.subnav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  overflow-x: auto;
+}
+.nav-links { display: flex; gap: 6px; white-space: nowrap; }
+.nav-links a {
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 999px;
+  color: var(--muted);
+  transition: background 0.15s, color 0.15s;
+}
+.nav-links a:hover, .nav-links a.on {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Sections */
+section { padding: 32px 0; }
+.sec-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.sec-head h2 { font-size: clamp(22px, 3vw, 28px); }
+.sec-sub { color: var(--muted); font-size: 15px; margin: 2px 0 0; }
+
+/* Day Filter Bar */
+.day-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tab-btn {
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.15s;
+}
+.tab-btn .sw { width: 9px; height: 9px; border-radius: 50%; background: var(--c, var(--ink)); }
+.tab-btn:hover { border-color: var(--c, var(--ink)); }
+.tab-btn[aria-pressed="true"] {
+  background: var(--c, var(--ink));
+  border-color: var(--c, var(--ink));
+  color: #fff;
+}
+.tab-btn[aria-pressed="true"] .sw { background: #fff; }
+
+.pager { display: flex; gap: 6px; }
+.pager button {
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pager button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.pager button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Main Explorer Grid */
+.explorer {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.map-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 72px;
+}
+.fig {
+  position: relative;
+  height: 500px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--land);
+  border: 1px solid var(--line);
+}
+.fig > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+svg text { paint-order: stroke; stroke: var(--land); stroke-width: 4px; stroke-linejoin: round; }
+svg text.n { stroke: none; }
+svg .pin-g { cursor: pointer; }
+svg .pin-g:hover circle.pin-bg { filter: brightness(1.1); }
+.map-note {
+  margin: 10px 4px 2px;
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Detail Panel */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--c, var(--accent));
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+.panel-head { margin-bottom: 14px; }
+.panel-kicker {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--c, var(--accent));
+  margin-bottom: 4px;
+}
+.panel-head h3 { font-size: 22px; }
+.panel-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Stop Timeline */
+.stops { list-style: none; margin: 0; padding: 0; }
+.stop-item {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 12px 10px;
+  margin-inline: -10px;
+  border-radius: 12px;
+  border-top: 1px solid var(--line);
+  align-items: start;
+  transition: background 0.15s;
+}
+.stop-item:first-child { border-top: 0; }
+.stop-item:hover, .stop-item.hl { background: var(--surface-2); }
+.num {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--c, var(--accent));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.num.hotel { background: var(--ink); color: var(--bg); }
+.stop-name { font-weight: 700; font-size: 16px; }
+.stop-desc { margin: 3px 0 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+.stop-right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.stop-time { font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stop-drive {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface-2);
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.pin-link {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.pin-link:hover { text-decoration: underline; }
+
+.stay-box {
+  margin-top: 14px;
+  padding: 13px 15px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border-left: 4px solid var(--c, var(--accent));
+  font-size: 15px;
+}
+.stay-box.key { border-left-color: var(--warn); background: var(--warn-soft); }
+.stay-box b { display: block; margin-bottom: 2px; }
+
+.gm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 14px;
+  min-height: 46px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--c, var(--accent));
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  transition: filter 0.15s;
+}
+.gm-btn:hover { filter: brightness(1.08); }
+
+/* Collapsible Alts */
+details.alts {
+  margin-top: 14px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+  background: var(--bg);
+}
+details.alts summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 15px;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+details.alts summary::-webkit-details-marker { display: none; }
+details.alts summary::after { content: "▾"; font-size: 14px; color: var(--muted); transition: transform 0.15s; }
+details.alts[open] summary::after { transform: rotate(180deg); }
+details.alts ul { margin: 8px 0 2px; padding-left: 18px; }
+details.alts li { margin: 5px 0; font-size: 14px; color: var(--muted); }
+details.alts li a { color: var(--ink); font-weight: 700; text-decoration: none; }
+details.alts li a:hover { text-decoration: underline; }
+
+/* Overview list inside panel */
+.ov-item {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  gap: 10px;
+  padding: 11px 10px;
+  margin-inline: -10px;
+  border-radius: 12px;
+  border-top: 1px solid var(--line);
+  align-items: center;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.ov-item:first-child { border-top: 0; }
+.ov-item:hover { background: var(--surface-2); }
+
+/* Flights Grid */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+.flight-leg {
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  margin-top: 10px;
+}
+.flight-time { font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums; }
+.flight-airline { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.layover {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.clean-list { margin: 10px 0 0; padding-left: 18px; }
+.clean-list li { margin: 6px 0; font-size: 15px; color: var(--muted); }
+.clean-list li b { color: var(--ink); }
+
+/* Checklist */
+.check-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  margin-top: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: opacity 0.15s;
+}
+.check-item input {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.check-item.done { opacity: 0.55; text-decoration: line-through; }
+.progress-bar {
+  height: 8px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+  width: 180px;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  width: 0%;
+  transition: width 0.2s;
+}
+
+/* All Days Accordion/Grid */
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+  gap: 16px;
+}
+.days-grid .panel { box-shadow: var(--shadow); }
+
+footer {
+  padding: 24px 0 40px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+@media (max-width: 960px) {
+  .explorer { grid-template-columns: 1fr; }
+  .map-card { position: static; }
+  .fig { height: 390px; }
+  .grid-3 { grid-template-columns: 1fr; }
+  .check-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .day-chip:last-child { grid-column: 1 / -1; }
+  .fig { height: 340px; }
+}
+@media print {
+  .subnav, .hero-actions, .day-controls, .map-card, .gm-btn { display: none !important; }
+  body { background: #fff; color: #000; }
+  .hero { background: #fff; color: #000; border-bottom: 2px solid #000; }
+  .card, .panel { box-shadow: none; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <span class="eyebrow">ทริปขับรถเอง · 19–25 ธ.ค. 2569</span>
+      <div class="hero-actions">
+        <button class="icon-btn" id="themeBtn" type="button" title="สลับโหมดสี">สลับธีม</button>
+        <button class="icon-btn" onclick="window.print()" type="button" title="พิมพ์หรือบันทึก PDF">พิมพ์ / PDF</button>
+      </div>
+    </div>
+    <h1>แผนเที่ยวเชียงราย 7 วัน 6 คืน</h1>
+    <p class="hero-desc">บินสุราษฎร์ฯ → ดอนเมือง → เชียงราย รับรถเช่าที่สนามบินแม่ฟ้าหลวง ขับวนเป็นวงเดียวตามเข็มนาฬิกาไม่ย้อนทาง คืนสุดท้ายนอนใกล้สนามบิน 10 นาที แล้วบินกลับเช้าวันที่ 25</p>
+    <div class="pills">
+      <span class="pill">ผู้เดินทาง 3 ท่าน</span>
+      <span class="pill">ขับรวมราว 650 กม.</span>
+      <span class="pill">ไม่มีวันไหนขับเกิน 4 ชม.</span>
+      <span class="pill">แตะแต่ละวันด้านล่างเพื่อดูแผนที่</span>
+    </div>
+    <div class="strip" id="strip"></div>
+  </div>
+</header>
+
+<nav class="subnav" aria-label="เมนูหลัก">
+  <div class="wrap subnav-inner">
+    <div class="nav-links">
+      <a href="#route" class="on">แผนที่และเส้นทางรายวัน</a>
+      <a href="#flights">เที่ยวบิน</a>
+      <a href="#prep">เช็กลิสต์และข้อควรรู้</a>
+      <a href="#all-days">ดูครบทั้ง 7 วัน</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="route">
+    <div class="sec-head">
+      <div>
+        <h2>แผนที่และเส้นทางรายวัน</h2>
+        <p class="sec-sub">แตะเลือกวันหรือแตะหมุดบนแผนที่ เพื่อดูลำดับจุดแวะและกดนำทางไปทีละจุด</p>
+      </div>
+    </div>
+
+    <div class="day-controls">
+      <div class="tabs" id="tabs" role="toolbar" aria-label="เลือกวันเดินทาง"></div>
+      <div class="pager">
+        <button id="prevBtn" type="button">← ก่อนหน้า</button>
+        <button id="nextBtn" type="button">วันถัดไป →</button>
+      </div>
+    </div>
+
+    <div class="explorer">
+      <div class="map-card">
+        <div class="fig"><svg id="map" role="img" aria-label="แผนที่เส้นทางขับรถในเชียงราย"></svg></div>
+        <div class="map-note">
+          <span>แผนที่ย่อแสดงลำดับและทิศทาง · กดปุ่ม Google Maps เมื่อขับจริง</span>
+          <span id="mapHint">แตะวงกลมเลขวันเพื่อซูม</span>
+        </div>
+      </div>
+      <div class="panel" id="panel"></div>
+    </div>
+  </section>
+
+  <section id="flights">
+    <div class="sec-head">
+      <div>
+        <h2>เที่ยวบินที่จองแล้ว (3 ท่าน)</h2>
+        <p class="sec-sub">ต่อเครื่องที่ดอนเมือง อาคาร 2 (ในประเทศ) ทั้งขาไปและขากลับ</p>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>ขาไป · เสาร์ 19 ธ.ค.</h3>
+        <div class="flight-leg">
+          <div class="flight-time">11:30 สุราษฎร์ฯ (URT) → 12:45 ดอนเมือง (DMK)</div>
+          <div class="flight-airline">Nok Air</div>
+        </div>
+        <div class="flight-leg">
+          <div class="flight-time">15:30 ดอนเมือง (DMK) → 16:55 เชียงราย (CEI)</div>
+          <div class="flight-airline">Thai Lion Air</div>
+        </div>
+        <div class="layover">เวลาต่อเครื่องที่ดอนเมือง: 2 ชม. 45 นาที</div>
+      </div>
+
+      <div class="card">
+        <h3>ขากลับ · ศุกร์ 25 ธ.ค.</h3>
+        <div class="flight-leg">
+          <div class="flight-time">10:30 เชียงราย (CEI) → 11:50 ดอนเมือง (DMK)</div>
+          <div class="flight-airline">Nok Air</div>
+        </div>
+        <div class="flight-leg">
+          <div class="flight-time">14:45 ดอนเมือง (DMK) → 16:00 สุราษฎร์ฯ (URT)</div>
+          <div class="flight-airline">Thai Lion Air</div>
+        </div>
+        <div class="layover">เวลาต่อเครื่องที่ดอนเมือง: 2 ชม. 55 นาที</div>
+      </div>
+
+      <div class="card">
+        <h3>ข้อควรระวัง (ตั๋วแยกสายการบิน)</h3>
+        <ul class="clean-list">
+          <li><b>กระเป๋าโหลด:</b> ตั๋วแต่ละขาจองแยกกัน ต้องรับกระเป๋าแล้วเช็กอินใหม่ที่เคาน์เตอร์สายการบินถัดไป</li>
+          <li><b>อาคารผู้โดยสาร:</b> ทั้ง Nok Air และ Thai Lion Air ใช้อาคาร 2 (ในประเทศ) ไม่ต้องย้ายอาคาร</li>
+          <li><b>เวลาปิดเคาน์เตอร์:</b> ปิดราว 45–60 นาทีก่อนเครื่องออก อย่าออกไปนอกสนามบิน</li>
+          <li><b>ประกันเดินทาง:</b> ถ้าขาแรกดีเลย์ สายการบินที่สองไม่รับผิดชอบ ซื้อประกันคุ้มครองเที่ยวบินล่าช้าไว้จะอุ่นใจ</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="prep">
+    <div class="sec-head">
+      <div>
+        <h2>เช็กลิสต์เตรียมตัว &amp; เรื่องที่ควรรู้</h2>
+        <p class="sec-sub">ติ๊กเก็บไว้ได้ ข้อมูลบันทึกอัตโนมัติในเบราว์เซอร์เครื่องนี้</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span id="checkCount" style="font-size:14px;font-weight:700;color:var(--accent)">0/8 เสร็จแล้ว</span>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </div>
+
+    <div class="check-grid">
+      <div class="card">
+        <h3>เช็กลิสต์ก่อนเดินทาง</h3>
+        <div id="checklist"></div>
+      </div>
+
+      <div class="card">
+        <h3>ข้อมูลสำคัญระหว่างทริป</h3>
+        <ul class="clean-list">
+          <li><b>รถเช่า:</b> นัดรับ ส. 19 ธ.ค. 17:00 · คืน ศ. 25 ธ.ค. 09:30 ที่สนามบินแม่ฟ้าหลวง เลือกเครื่อง 1.5 ลิตรขึ้นไป (Yaris Ativ/City/SUV เล็ก) ใช้เกียร์ต่ำตอนลงเขา</li>
+          <li><b>จุดเติมน้ำมันสำคัญ:</b> เติมเต็มถังที่ตัวเมืองเทิงก่อนขึ้นภูชี้ฟ้า และเติมเต็มถังเย็นวันที่ 6 ก่อนเข้าที่พักใกล้สนามบิน</li>
+          <li><b>อากาศหนาว ธ.ค.:</b> ภูชี้ฟ้าและแม่สลองกลางคืน-เช้ามืดราว 5–10°C หมอกหนาตอนเช้า เปิดไฟต่ำ ขับช้า</li>
+          <li><b>ยอดภูชี้ฟ้า:</b> พระอาทิตย์ขึ้นราว 06:40 ออกจากที่พักตี 5 เดินจากลานจอดถึงยอดราว 20–30 นาที (หรือจ้างสองแถวชุมชนขึ้นไปใกล้ยอด)</li>
+          <li><b>เวลาเปิด-ปิด (เช็กอีกครั้งก่อนไป):</b> วัดร่องขุ่น 08:00–17:00 (คนไทยฟรี) · บ้านดำ 09:00–17:00 · หอฝิ่น 08:30–16:00 (ปิดจันทร์ วันที่ 5 ตรงวันพุธ เปิด) · ถนนคนเดิน เสาร์ ถ.ธนาลัย / อาทิตย์ ถ.สันโค้งน้อย 16:00–22:00 · หอนาฬิกาแสดงไฟ 19:00, 20:00, 21:00</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="all-days">
+    <div class="sec-head">
+      <div>
+        <h2>สรุปแผนครบทั้ง 7 วัน</h2>
+        <p class="sec-sub">เหมาะสำหรับไล่อ่านรวดเดียวหรือกดพิมพ์เก็บไว้</p>
+      </div>
+    </div>
+    <div class="days-grid" id="daysGrid"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    เวลาเที่ยวบินอ้างอิงจากอีเมลจอง Agoda วันที่ 11 ธ.ค. 2569 (เมื่อได้ e-ticket ให้ตรวจเลขเที่ยวบินและเวลาอีกครั้ง) · เวลาและระยะทางขับรถเป็นค่าประมาณจากเส้นทางหลัก
+  </div>
+</footer>
+
+<script>
+(() => {
+  const C = {
+    choen:[19.8000,99.9300], ruenrom:[19.7300,100.1300], doiian:[19.7600,100.3200],
+    airport:[19.9523,99.8829], rst:[19.9237,99.8414], rk:[19.8243,99.7633],
+    singha:[19.8640,99.7440], clock:[19.9073,99.8310], cityHotel:[19.9100,99.8380],
+    sunMkt:[19.8985,99.8300], hpk:[19.9378,99.8020], thoeng:[19.6880,100.1950],
+    pcf:[19.8330,100.4440], pcfTop:[19.8545,100.4470], patang:[20.1150,100.4870],
+    ckhong:[20.2650,100.4050], pngao:[20.2440,100.1230], gt:[20.3530,100.0800],
+    csaen:[20.2740,100.0870], maesai:[20.4290,99.8830], doitung:[20.2990,99.8320],
+    salong:[20.1640,99.6230], salongTea:[20.1590,99.6390], choui:[20.1120,99.7650],
+    baandam:[19.9918,99.8609], apHotel:[19.9620,99.8720], kaew:[19.9113,99.8291]
+  };
+
+  const DAYS = [
+    {
+      id:'day1', d:1, date:'ส. 19 ธ.ค.', brief:'บินถึง 16:55 ถนนคนเดิน', nt:'ในเมืองเชียงราย', c:'#9a5b25',
+      title:'บินถึงเชียงราย · ถนนคนเดินวันเสาร์', km:'ราว 15 กม.', hr:'ขับรวมราว 30 นาที',
+      stops:[
+        {p:'airport', n:'สนามบินแม่ฟ้าหลวง เชียงราย', t:'16:55', x:'เครื่องลง (Thai Lion Air จากดอนเมือง) นัดรับรถเช่า 17:00 แจ้งเลขเที่ยวบินกับบริษัทรถไว้ ถ้ารอกระเป๋านานจะได้รอ'},
+        {p:'cityHotel', n:'เช็กอินที่พักในเมือง', t:'17:45', dr:'20 นาที', h:1},
+        {p:'clock', n:'หอนาฬิกา + ถนนคนเดินวันเสาร์ (ถ.ธนาลัย)', t:'19:00', dr:'เดิน', x:'ดูโชว์ไฟหอนาฬิกา เดินกินของพื้นเมืองที่ถนนคนเดิน แล้วนอนพักผ่อน'}
+      ],
+      alt:[['ไนท์บาซาร์เชียงราย', 'ข้างหอนาฬิกา มีลานอาหารนั่งสบาย ถ้าไม่อยากเดินถนนคนเดินไกล']],
+      stay:'ในเมือง ใกล้หอนาฬิกา/ไนท์บาซาร์ มีที่จอดรถ นอน 2 คืนเดิม ไม่ต้องย้ายของ'
+    },
+    {
+      id:'day2', d:2, date:'อา. 20 ธ.ค.', brief:'วัดขาว วัดสีน้ำเงิน สิงห์ปาร์ค', nt:'ในเมืองเชียงราย', c:'#c9362e',
+      title:'วัดพระแก้ว · วัดสีน้ำเงิน · วัดขาว · สิงห์ปาร์ค', km:'ราว 60 กม.', hr:'ขับรวมราว 1.5 ชม.',
+      stops:[
+        {p:'cityHotel', n:'ออกจากที่พักในเมือง', t:'08:30', h:1},
+        {p:'kaew', n:'วัดพระแก้ว เชียงราย', t:'08:40', dr:'10 นาที', x:'วัดเก่าที่เคยพบพระแก้วมรกต ราว 45 นาที'},
+        {p:'rst', n:'วัดร่องเสือเต้น (วัดสีน้ำเงิน)', t:'09:45', dr:'10 นาที', x:'ราว 1 ชม. แล้วกินข้าวซอยในเมือง'},
+        {p:'rk', n:'วัดร่องขุ่น (วัดขาว)', t:'13:00', dr:'25 นาที', x:'ราว 1.5 ชม.'},
+        {p:'singha', n:'สิงห์ปาร์ค', t:'15:00', dr:'20 นาที', x:'ไร่ชา ทุ่งดอกไม้ นั่งรถรางชมไร่ ราว 2 ชม.'},
+        {p:'sunMkt', n:'ถนนคนเดินวันอาทิตย์ (ถ.สันโค้งน้อย)', t:'18:00', dr:'25 นาที', x:'ตลาดเย็นของคนท้องถิ่น กินข้าวเย็น'}
+      ],
+      alt:[
+        ['วัดพระธาตุดอยจอมทอง', 'บนเนินในเมือง วิวแม่น้ำกก 5 นาทีจากวัดพระแก้ว'],
+        ['ขัวศิลปะ', 'หอศิลป์ศิลปินเชียงราย อยู่บนทางไปวัดร่องขุ่น'],
+        ['พิพิธภัณฑ์อูบคำ', 'ของล้านนาโบราณ ในเมือง ราว 1 ชม.']
+      ],
+      stay:'ที่พักเดิมในเมือง (คืนที่ 2)'
+    },
+    {
+      id:'day3', d:3, date:'จ. 21 ธ.ค.', brief:'ไร่เชิญตะวัน → ภูชี้ฟ้า', nt:'ภูชี้ฟ้า', c:'#d97706',
+      title:'ไร่เชิญตะวัน → ไร่รื่นรมย์ (เทิง) → ภูชี้ฟ้า', km:'ราว 130 กม.', hr:'ขับรวมราว 3 ชม. (แบ่งเป็นช่วงสั้น)',
+      stops:[
+        {p:'cityHotel', n:'ออกจากที่พักในเมือง', t:'08:30', h:1},
+        {p:'choen', n:'ไร่เชิญตะวัน', t:'09:00', dr:'30 นาที', via:[[19.89,99.86]], x:'สถานปฏิบัติธรรมของท่าน ว.วชิรเมธี สวนร่มรื่น เดินเล่นสบาย ราว 1 ชม.'},
+        {p:'ruenrom', n:'ไร่รื่นรมย์ (อ.เทิง)', t:'11:30', dr:'1 ชม. 15 นาที', via:[[19.80,100.0]], x:'ราวครึ่งทาง ฟาร์มออร์แกนิกวิวภูเขา กินเที่ยง ราว 1.5 ชม. เปิด 08:00–18:00 ช่วงท้ายเป็นทางลูกรังราว 5 กม. ถ้าไม่อยากขับ ไปกินเที่ยงในตัวเมืองเทิงแทน'},
+        {p:'thoeng', n:'ตัวอำเภอเทิง', t:'13:30', dr:'20 นาที', x:'เติมน้ำมันเต็มถัง ซื้อของเตรียมขึ้นเขา'},
+        {p:'doiian', n:'ดอยเอียนวิว (ทุ่งดอกไม้ ต.หงาว)', t:'14:15', dr:'40 นาที', via:[[19.75,100.33]], x:'ทุ่งดอกไม้หน้าหนาว ฉากหลังภูเขา มีคาเฟ่ข้าง ๆ ค่าเข้าราว 20 บาท ราว 45 นาที'},
+        {p:'pcf', n:'บ้านร่มฟ้าทอง (เชิงภูชี้ฟ้า)', t:'15:30', dr:'30 นาที', x:'เช็กอิน พักผ่อน กินเย็นแล้วนอนเร็ว'}
+      ],
+      alt:[
+        ['ดอยผาหม่น', 'จุดชมทะเลหมอกอีกแห่งใกล้ภูชี้ฟ้า คนน้อยกว่า'],
+        ['ภูชี้ดาว', 'ดูพระอาทิตย์ขึ้นแทนภูชี้ฟ้าได้ แต่ทางเดินชันกว่า']
+      ],
+      stay:'บ้านร่มฟ้าทอง หรือบ้านร่มฟ้าไทย เชิงภูชี้ฟ้า ใกล้ลานจอดรถทางขึ้นยอด (แนะนำจองก่อนคืนอื่น)'
+    },
+    {
+      id:'day4', d:4, date:'อ. 22 ธ.ค.', brief:'ทะเลหมอก → ผาตั้ง → ริมโขง', nt:'เชียงแสน', c:'#0f7d66',
+      title:'ทะเลหมอกภูชี้ฟ้า → ผาตั้ง → ริมโขงเชียงแสน', km:'ราว 160 กม.', hr:'ขับรวมราว 3.5 ชม.',
+      stops:[
+        {p:'pcfTop', n:'ยอดภูชี้ฟ้า', t:'05:30', x:'ทะเลหมอกและพระอาทิตย์ขึ้นราว 06:40 ขับรถไปลานจอดที่ทำการอุทยานเองได้ หรือนั่งรถรับส่งของชุมชน (เสาร์-อาทิตย์และวันหยุดห้ามรถส่วนตัวขึ้น 04:30–09:00) เดินขึ้นยอดราว 20–30 นาที'},
+        {p:'patang', n:'ดอยผาตั้ง (ประตูผา/จุดชมวิว)', t:'09:30', dr:'1 ชม.', via:[[19.98,100.46]], x:'ทางเลียบชายแดนลาว ชมวิวราว 1 ชม.'},
+        {p:'ckhong', n:'เชียงของ ริมโขง', t:'11:45', dr:'1 ชม.', via:[[20.20,100.43]], x:'กินข้าวเที่ยงริมแม่น้ำโขง'},
+        {p:'pngao', n:'วัดพระธาตุผาเงา', t:'14:30', dr:'1 ชม.', via:[[20.30,100.30],[20.29,100.17]], x:'พระธาตุบนเขา มองเห็นโขงกว้าง ๆ ราว 1 ชม.'},
+        {p:'csaen', n:'เข้าที่พักเชียงแสน', t:'16:00', dr:'10 นาที', h:1, x:'พักผ่อน เย็นนั่งริมโขงดูพระอาทิตย์ตก'}
+      ],
+      alt:[
+        ['แก่งผาได', 'แก่งหินกลางแม่น้ำโขง อยู่บนทางจากผาตั้งไปเชียงของ'],
+        ['วัดเจดีย์หลวง + วัดป่าสัก (เชียงแสน)', 'เมืองเก่าเชียงแสน เดินชมตอนเย็นใกล้ที่พัก']
+      ],
+      stay:'ตัวเมืองเชียงแสน ริมโขง'
+    },
+    {
+      id:'day5', d:5, date:'พ. 23 ธ.ค.', brief:'สามเหลี่ยมทองคำ ดอยตุง', nt:'ดอยแม่สลอง', c:'#2260b8',
+      title:'สามเหลี่ยมทองคำ · แม่สาย · ดอยตุง → แม่สลอง', km:'ราว 165 กม.', hr:'ขับรวมราว 3.5–4 ชม.',
+      stops:[
+        {p:'csaen', n:'ออกจากเชียงแสน', t:'08:15', h:1},
+        {p:'gt', n:'หอฝิ่น + จุดชมวิวสามเหลี่ยมทองคำ', t:'08:30', dr:'15 นาที', x:'หอฝิ่นราว 1.5 ชม. ถ่ายรูปจุดชมวิว 3 ประเทศ'},
+        {p:'maesai', n:'แม่สาย (เหนือสุดสยาม + ตลาดชายแดน)', t:'10:45', dr:'40 นาที', via:[[20.40,99.98]], x:'เดินตลาด กินเที่ยง'},
+        {p:'doitung', n:'ดอยตุง (พระตำหนัก + สวนแม่ฟ้าหลวง)', t:'13:00', dr:'50 นาที', via:[[20.33,99.87],[20.245,99.862]], x:'ราว 2 ชม. แวะกาแฟดอยตุง'},
+        {p:'salong', n:'ดอยแม่สลอง', t:'16:30', dr:'1 ชม. 20 นาที', via:[[20.245,99.862],[20.146,99.853],[20.112,99.765],[20.13,99.68]], x:'เช็กอิน ชิมชาอูหลง กินอาหารยูนนาน'}
+      ],
+      alt:[
+        ['ถ้ำหลวง ขุนน้ำนางนอน', 'ราว 15 นาทีจากแม่สาย ราว 1 ชม.'],
+        ['ล่องเรือโขงที่สามเหลี่ยมทองคำ', 'ราว 1 ชม. ต่อจากหอฝิ่น'],
+        ['วัดพระธาตุดอยเวา', 'วัดบนเนินในแม่สาย มองเห็นฝั่งพม่า'],
+        ['พระธาตุดอยตุง', 'บนดอยตุง ขับขึ้นต่อจากพระตำหนักราว 20 นาที']
+      ],
+      stay:'บนดอยแม่สลอง ใกล้ตลาด/ถนนหลักบนดอย อากาศหนาว เตรียมเสื้อกันหนาว (แนะนำจองล่วงหน้า)'
+    },
+    {
+      id:'day6', d:6, date:'พฤ. 24 ธ.ค.', brief:'แม่สลอง ฉุยฟง บ้านดำ', nt:'ใกล้สนามบิน', c:'#7a45b0', key:1,
+      title:'แม่สลอง · ฉุยฟง · บ้านดำ · ห้วยปลากั้ง → ใกล้สนามบิน', km:'ราว 110 กม.', hr:'ขับรวมราว 2.5 ชม.',
+      stops:[
+        {p:'salong', n:'ตลาดเช้าแม่สลอง', t:'06:30', x:'หมอกยามเช้า ของกินชาวเขา กลับมากินเช้าที่พัก'},
+        {p:'salongTea', n:'พระบรมธาตุเจดีย์ศรีนครินทร์ + ไร่ชา 101', t:'08:30', dr:'10 นาที', x:'วิวทั้งดอย ราว 1.5 ชม.'},
+        {p:'choui', n:'ไร่ชาฉุยฟง', t:'10:45', dr:'40 นาที', via:[[20.13,99.68]], x:'ชาเขียว ขั้นบันไดไร่ชา กินเที่ยงที่นี่'},
+        {p:'baandam', n:'บ้านดำ', t:'13:30', dr:'40 นาที', via:[[20.146,99.853]], x:'ราว 1 ชม.'},
+        {p:'hpk', n:'วัดห้วยปลากั้ง', t:'15:15', dr:'25 นาที', via:[[19.95,99.84]], x:'เจ้าแม่กวนอิมองค์ใหญ่ ขึ้นลิฟต์ชมวิว ช่วงแดดเย็นสวย'},
+        {p:'apHotel', n:'ที่พักใกล้สนามบิน', t:'17:00', dr:'20 นาที', h:1, x:'เติมน้ำมันเต็มถังก่อนเข้าที่พัก กินเย็นใกล้ ๆ จัดกระเป๋า'}
+      ],
+      alt:[
+        ['ไร่ชาวังพุดตาล', 'ไร่ชาวิวสวยบนแม่สลอง ใกล้ที่พัก'],
+        ['พิพิธภัณฑ์อนุสรณ์สถานวีรชนผู้เสียสละ', 'ประวัติกองพล 93 บนดอยแม่สลอง'],
+        ['วัดร่องเสือเต้น / วัดขาว', 'ถ้าวันที่ 2 ไปไม่ครบ ไปเก็บช่วงบ่ายได้ อยู่ไม่ไกลจากบ้านดำ']
+      ],
+      stay:'ใกล้สนามบินแม่ฟ้าหลวง ฝั่งถนนพหลโยธินขาเหนือ (ต.บ้านดู่/ท่าสุด แถว ม.แม่ฟ้าหลวง) 5–10 นาทีถึงอาคารผู้โดยสาร'
+    },
+    {
+      id:'day7', d:7, date:'ศ. 25 ธ.ค.', brief:'บิน 10:30 กลับสุราษฎร์ฯ', nt:'ถึงบ้าน 16:00', c:'#4a6b62', bkk:1,
+      title:'คืนรถเช่า · บินกลับสุราษฎร์ฯ', km:'ราว 5 กม.', hr:'ขับราว 10 นาที',
+      stops:[
+        {p:'apHotel', n:'ออกจากที่พักใกล้สนามบิน', t:'08:40', h:1, x:'กินเช้าที่โรงแรมก่อนออกเดินทาง'},
+        {p:'airport', n:'ส่งคนกับกระเป๋าหน้าอาคาร แล้วคืนรถ', t:'08:50', dr:'10 นาที', x:'นัดคืนรถ 09:30 แต่เคาน์เตอร์ Nok Air ปิดราว 09:45 ให้ผู้โดยสารอีก 2 ท่านเช็กอินโหลดกระเป๋าไปก่อน คนขับไปคืนรถ (หรือขอคืนเร็วขึ้นเป็น 09:00) เครื่องออก 10:30 → ดอนเมือง 11:50 → ต่อ Thai Lion Air 14:45 → สุราษฎร์ฯ 16:00'}
+      ],
+      stay:'ถึงบ้านสุราษฎร์ฯ เย็นวันที่ 25 ธ.ค.'
+    }
+  ];
+
+  const CHECKS = [
+    'จองที่พักคืนที่ 3 (ภูชี้ฟ้า — เต็มเร็วช่วงปลาย ธ.ค.)',
+    'จองที่พักคืนที่ 5 (ดอยแม่สลอง — เต็มเร็วช่วงปลาย ธ.ค.)',
+    'จองที่พักคืนที่ 1–2 (ในเมือง), คืนที่ 4 (เชียงแสน), คืนที่ 6 (ใกล้สนามบิน)',
+    'จองรถเช่าเครื่อง 1.5L+ รับ 19 ธ.ค. 17:00 / คืน 25 ธ.ค. 09:30 (แจ้งเลขเที่ยวบิน)',
+    'เช็ก e-ticket ทุกขา (Nok Air + Thai Lion Air) และซื้อประกันเดินทางกันดีเลย์',
+    'เตรียมใบขับขี่ + บัตรเครดิตสำหรับมัดจำรถเช่า',
+    'เตรียมเสื้อกันหนาว หมวก ถุงมือ ไฟฉาย (ภูชี้ฟ้า/แม่สลอง 5–10°C)',
+    'โหลดแผนที่ออฟไลน์เชียงรายใน Google Maps เผื่อสัญญาณบนเขา'
+  ];
+
+  const TOWNS = [
+    ['เชียงราย',19.909,99.832], ['แม่จัน',20.146,99.853], ['แม่สาย',20.428,99.88],
+    ['เชียงแสน',20.274,100.087], ['เชียงของ',20.264,100.405], ['เทิง',19.688,100.195]
+  ];
+  const RIVERS = [
+    [[20.42,100.11],[20.355,100.088],[20.30,100.10],[20.25,100.16],[20.28,100.26],[20.30,100.33],[20.265,100.41],[20.20,100.45],[20.13,100.53]],
+    [[20.05,99.50],[19.95,99.70],[19.925,99.83],[19.98,99.95],[20.10,100.05],[20.24,100.15]]
+  ];
+  const ROADS = [
+    [[19.62,99.78],[19.91,99.84],[20.146,99.853],[20.245,99.862],[20.43,99.88]],
+    [[19.91,99.84],[19.80,100.0],[19.688,100.195],[19.75,100.33],[19.833,100.444],[19.98,100.46],[20.115,100.487],[20.20,100.43],[20.264,100.405],[20.30,100.30],[20.29,100.17],[20.274,100.087],[20.20,99.97],[20.146,99.853]],
+    [[20.274,100.087],[20.353,100.08],[20.40,99.98],[20.428,99.88]],
+    [[20.146,99.853],[20.112,99.765],[20.13,99.68],[20.164,99.623]],
+    [[20.245,99.862],[20.299,99.832]],
+    [[19.95,99.87],[19.9523,99.8829]]
+  ];
+
+  const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const pathPts = d => { const pts=[]; d.stops.forEach((s,i)=>{ if(i && s.via) pts.push(...s.via); pts.push(C[s.p]); }); return pts; };
+  const gmapRoute = d => {
+    const ll = d.stops.map(s => C[s.p].join(','));
+    const w = ll.slice(1, -1);
+    return 'https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=' + ll[0] + '&destination=' + ll[ll.length-1] + (w.length ? '&waypoints=' + w.join('%7C') : '');
+  };
+  const gmapStop = s => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(C[s.p].join(','));
+
+  // Theme toggle
+  const themeBtn = document.getElementById('themeBtn');
+  const savedTheme = localStorage.getItem('cr_theme');
+  if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+  themeBtn.addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark' ||
+      (!document.documentElement.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    const next = isDark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('cr_theme', next);
+  });
+
+  // Render Hero Strip
+  const stripEl = document.getElementById('strip');
+  stripEl.innerHTML = DAYS.map(d => `
+    <button class="day-chip${d.key ? ' key-night' : ''}" data-day="${d.id}" style="--c:${d.c}" type="button">
+      <span class="d-top"><span>${d.date}</span><span class="dot"></span></span>
+      <span class="d-brief">${esc(d.brief)}</span>
+      <span class="d-night">${d.bkk ? d.nt : 'คืน: ' + d.nt}</span>
+    </button>
+  `).join('');
+
+  // Render Tabs
+  const tabsEl = document.getElementById('tabs');
+  tabsEl.innerHTML = `<button class="tab-btn" data-id="all" style="--c:var(--ink)" type="button"><span class="sw"></span>ภาพรวมทั้งทริป</button>` +
+    DAYS.map(d => `<button class="tab-btn" data-id="${d.id}" style="--c:${d.c}" type="button"><span class="sw"></span>วันที่ ${d.d}</button>`).join('');
+
+  // Render Day Card HTML
+  function dayCardHtml(d, interactive) {
+    const stops = d.stops.map((s, i) => `
+      <li class="stop-item" ${interactive ? `data-idx="${i}"` : ''}>
+        <span class="num${s.h ? ' hotel' : ''}">${i + 1}</span>
+        <div>
+          <div class="stop-name">${esc(s.n)}</div>
+          ${s.x ? `<p class="stop-desc">${esc(s.x)}</p>` : ''}
+        </div>
+        <div class="stop-right">
+          <span class="stop-time">${s.t}</span>
+          ${s.dr ? `<span class="stop-drive">ขับ ${s.dr}</span>` : ''}
+          <a class="pin-link" href="${gmapStop(s)}" target="_blank" rel="noopener">นำทางจุดนี้ ↗</a>
+        </div>
+      </li>
+    `).join('');
+
+    const alts = d.alt ? `
+      <details class="alts">
+        <summary>ที่แวะสำรองระหว่างทาง (${d.alt.length} แห่ง)</summary>
+        <ul>${d.alt.map(([n, x]) => `<li><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(n + ' เชียงราย')}" target="_blank" rel="noopener">${esc(n)} ↗</a> — ${esc(x)}</li>`).join('')}</ul>
+      </details>
+    ` : '';
+
+    return `
+      <div class="panel-head">
+        <span class="panel-kicker">วันที่ ${d.d} · ${d.date}</span>
+        <h3>${esc(d.title)}</h3>
+        <div class="panel-meta">
+          <span>ระยะทาง: <b>${d.km}</b></span>
+          <span>เวลาขับ: <b>${d.hr}</b></span>
+        </div>
+      </div>
+      <ol class="stops">${stops}</ol>
+      ${alts}
+      <div class="stay-box${d.key ? ' key' : ''}">
+        <b>${d.bkk ? 'สรุปวันเดินทางกลับ' : 'ที่พักคืนนี้'}${d.key ? ' (คืนก่อนบิน — สำคัญ)' : ''}</b>
+        ${esc(d.stay)}
+      </div>
+      <a class="gm-btn" href="${gmapRoute(d)}" target="_blank" rel="noopener">เปิดเส้นทางทั้งวันนี้ใน Google Maps ↗</a>
+    `;
+  }
+
+  // Render All-days section
+  document.getElementById('daysGrid').innerHTML = DAYS.map(d =>
+    `<article class="panel" style="--c:${d.c}">${dayCardHtml(d, false)}</article>`
+  ).join('');
+
+  // Render Checklist with localStorage
+  const STORE_KEY = 'cr_trip_checks_v1';
+  let checkState = {};
+  try { checkState = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (_) {}
+  const checkEl = document.getElementById('checklist');
+  const checkCountEl = document.getElementById('checkCount');
+  const progressFill = document.getElementById('progressFill');
+
+  function renderChecks() {
+    let done = 0;
+    checkEl.innerHTML = CHECKS.map((txt, i) => {
+      const isDone = !!checkState[i];
+      if (isDone) done++;
+      return `<label class="check-item${isDone ? ' done' : ''}"><input type="checkbox" data-i="${i}" ${isDone ? 'checked' : ''}><span>${esc(txt)}</span></label>`;
+    }).join('');
+    checkCountEl.textContent = `${done}/${CHECKS.length} เสร็จแล้ว`;
+    progressFill.style.width = `${Math.round((done / CHECKS.length) * 100)}%`;
+  }
+  checkEl.addEventListener('change', e => {
+    const cb = e.target.closest('input[type="checkbox"]');
+    if (!cb) return;
+    checkState[cb.dataset.i] = cb.checked;
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(checkState)); } catch (_) {}
+    renderChecks();
+  });
+  renderChecks();
+
+  // Interactive Map + State
+  const ORDER = ['all', ...DAYS.map(d => d.id)];
+  let sel = 'all';
+  let activeStop = -1;
+  const panelEl = document.getElementById('panel');
+  const svg = document.getElementById('map');
+  const mapHint = document.getElementById('mapHint');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const K = Math.cos(20 * Math.PI / 180);
+
+  function drawMap() {
+    const W = svg.clientWidth, H = svg.clientHeight;
+    if (!W || !H) return;
+    const day = DAYS.find(d => d.id === sel);
+    const pts = day ? pathPts(day) : DAYS.flatMap(pathPts);
+    let x0 = Math.min(...pts.map(p => p[1] * K)), x1 = Math.max(...pts.map(p => p[1] * K));
+    let y0 = Math.min(...pts.map(p => p[0])), y1 = Math.max(...pts.map(p => p[0]));
+    const minSpan = day && (day.d === 1 || day.d === 7) ? 0.06 : 0.035;
+    if (x1 - x0 < minSpan) { const m = (x0 + x1) / 2; x0 = m - minSpan / 2; x1 = m + minSpan / 2; }
+    if (y1 - y0 < minSpan) { const m = (y0 + y1) / 2; y0 = m - minSpan / 2; y1 = m + minSpan / 2; }
+
+    const pad = { l: 34, r: W < 500 ? 34 : 150, t: 36, b: 36 };
+    const sc = Math.min((W - pad.l - pad.r) / (x1 - x0), (H - pad.t - pad.b) / (y1 - y0));
+    const ox = pad.l + ((W - pad.l - pad.r) - (x1 - x0) * sc) / 2;
+    const oy = pad.t + ((H - pad.t - pad.b) - (y1 - y0) * sc) / 2;
+    const P = p => [ox + (p[1] * K - x0) * sc, oy + (y1 - p[0]) * sc];
+    const toPath = a => a.map((p, i) => (i ? 'L' : 'M') + P(p).map(v => v.toFixed(1)).join(' ')).join('');
+
+    let s = '';
+    s += RIVERS.map(r => `<path d="${toPath(r)}" fill="none" stroke="var(--water)" stroke-width="${day ? 7 : 5}" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+    const mk = P([20.24, 100.33]);
+    if (W >= 460) s += `<text x="${mk[0]}" y="${mk[1]}" font-size="13" fill="var(--muted)" font-style="italic">แม่น้ำโขง</text>`;
+    s += ROADS.map(r => `<path d="${toPath(r)}" fill="none" stroke="var(--road)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+
+    if (!day) {
+      s += TOWNS.map(([n, a, b]) => {
+        const [x, y] = P([a, b]);
+        return `<circle cx="${x}" cy="${y}" r="3.5" fill="var(--muted)"/><text x="${x + 8}" y="${y - 5}" font-size="13" font-weight="600" fill="var(--muted)">${n}</text>`;
+      }).join('');
+      const ap = P(C.airport);
+      s += `<g><rect x="${ap[0] - 8}" y="${ap[1] - 8}" width="16" height="16" rx="4" fill="var(--ink)"/><text x="${ap[0] + 13}" y="${ap[1] + 5}" font-size="13" font-weight="700" fill="var(--ink)">สนามบิน</text></g>`;
+    }
+
+    DAYS.forEach(d => {
+      if (day && d !== day) return;
+      s += `<path d="${toPath(pathPts(d))}" fill="none" stroke="${d.c}" stroke-width="${day ? 5 : 4}" stroke-linecap="round" stroke-linejoin="round" opacity="${day ? 1 : 0.85}"/>`;
+    });
+
+    if (!day) {
+      const labels = [['day2',[19.84,99.78]],['day3',[19.74,100.30]],['day4',[20.20,100.43]],['day5',[20.37,99.95]],['day6',[20.06,99.72]]];
+      labels.forEach(([id, p]) => {
+        const d = DAYS.find(x => x.id === id);
+        const [x, y] = P(p);
+        s += `<g class="pin-g" data-jump="${id}"><circle class="pin-bg" cx="${x}" cy="${y}" r="15" fill="${d.c}" stroke="var(--land)" stroke-width="2.5"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-size="14" font-weight="700" class="n" fill="#fff">${d.d}</text></g>`;
+      });
+    } else {
+      const placed = [];
+      day.stops.forEach((st, i) => {
+        let [x, y] = P(C[st.p]);
+        if (placed.some(q => Math.hypot(q[0] - x, q[1] - y) < 22)) y += 28;
+        placed.push([x, y]);
+        const isHl = activeStop === i;
+        const r = isHl ? 17 : 13;
+        const right = x < W - 165 || (W < 500 && x < W / 2);
+        const nm = st.n.replace(/\s*\(.*\)/, '');
+        s += `<g class="pin-g" data-stop="${i}">` +
+          (isHl ? `<circle cx="${x}" cy="${y}" r="23" fill="${day.c}" opacity="0.22"/>` : '') +
+          `<circle class="pin-bg" cx="${x}" cy="${y}" r="${r}" fill="${st.h ? 'var(--ink)' : day.c}" stroke="var(--land)" stroke-width="3"/>` +
+          `<text x="${x}" y="${y + 5}" text-anchor="middle" font-size="14" font-weight="700" class="n" fill="${st.h ? 'var(--land)' : '#fff'}">${i + 1}</text>` +
+          (W < 460 && !isHl ? '' : `<text x="${right ? x + r + 7 : x - r - 7}" y="${y + 5}" text-anchor="${right ? 'start' : 'end'}" font-size="${isHl ? 15 : 13.5}" font-weight="700" fill="var(--ink)">${esc(nm)}</text>`) +
+          `</g>`;
+      });
+    }
+    svg.innerHTML = s;
+  }
+
+  function highlightStop(idx) {
+    activeStop = idx;
+    panelEl.querySelectorAll('.stop-item').forEach(el => {
+      el.classList.toggle('hl', Number(el.dataset.idx) === idx);
+    });
+    drawMap();
+  }
+
+  function show(id, scrollToRoute) {
+    sel = DAYS.some(d => d.id === id) ? id : 'all';
+    activeStop = -1;
+    tabsEl.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === sel));
+    stripEl.querySelectorAll('.day-chip').forEach(c => c.classList.toggle('active', c.dataset.day === sel));
+
+    const idx = ORDER.indexOf(sel);
+    prevBtn.disabled = idx <= 0;
+    nextBtn.disabled = idx >= ORDER.length - 1;
+
+    const d = DAYS.find(x => x.id === sel);
+    if (d) {
+      panelEl.style.setProperty('--c', d.c);
+      panelEl.innerHTML = dayCardHtml(d, true);
+      mapHint.textContent = 'แตะหมุดหรือรายการจุดแวะเพื่อเน้นตำแหน่ง';
+    } else {
+      panelEl.style.setProperty('--c', 'var(--accent)');
+      panelEl.innerHTML = `
+        <div class="panel-head">
+          <span class="panel-kicker">ภาพรวมทั้งทริป</span>
+          <h3>7 วัน วนเป็นวงเดียวตามเข็มนาฬิกา</h3>
+          <div class="panel-meta">
+            <span>ขับรวมราว <b>650 กม.</b></span>
+            <span>6 คืนในเชียงราย</span>
+          </div>
+        </div>
+        <ol class="stops">
+          ${DAYS.map(x => `
+            <li class="ov-item" data-jump="${x.id}" style="--c:${x.c}">
+              <span class="num">${x.d}</span>
+              <div>
+                <div class="stop-name">${esc(x.title)}</div>
+                <p class="stop-desc">${x.date} · คืนนี้: ${esc(x.nt)}${x.key ? ' (คืนก่อนบิน)' : ''}</p>
+              </div>
+              <span class="stop-drive">${x.hr.replace('ขับรวม','').replace(' (แบ่งเป็นช่วงสั้น)','')}</span>
+            </li>
+          `).join('')}
+        </ol>
+      `;
+      mapHint.textContent = 'แตะวงกลมเลขวันบนแผนที่เพื่อซูม';
+    }
+
+    drawMap();
+    if (scrollToRoute) document.getElementById('route').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // Events
+  tabsEl.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b) show(b.dataset.id, false);
+  });
+  stripEl.addEventListener('click', e => {
+    const c = e.target.closest('.day-chip');
+    if (c) show(c.dataset.day, true);
+  });
+  prevBtn.addEventListener('click', () => {
+    const i = ORDER.indexOf(sel);
+    if (i > 0) show(ORDER[i - 1], false);
+  });
+  nextBtn.addEventListener('click', () => {
+    const i = ORDER.indexOf(sel);
+    if (i < ORDER.length - 1) show(ORDER[i + 1], false);
+  });
+  panelEl.addEventListener('click', e => {
+    const jump = e.target.closest('[data-jump]');
+    if (jump) { show(jump.dataset.jump, false); return; }
+    const stop = e.target.closest('.stop-item[data-idx]');
+    if (stop && !e.target.closest('a')) {
+      const i = Number(stop.dataset.idx);
+      highlightStop(activeStop === i ? -1 : i);
+    }
+  });
+  panelEl.addEventListener('mouseover', e => {
+    const stop = e.target.closest('.stop-item[data-idx]');
+    if (stop) {
+      const i = Number(stop.dataset.idx);
+      if (activeStop !== i) highlightStop(i);
+    }
+  });
+  svg.addEventListener('click', e => {
+    const g = e.target.closest('.pin-g');
+    if (!g) return;
+    if (g.dataset.jump) show(g.dataset.jump, false);
+    else if (g.dataset.stop !== undefined) highlightStop(Number(g.dataset.stop));
+  });
+
+  new ResizeObserver(drawMap).observe(svg);
+  show('all', false);
+})();
+</script>
+</body>
+</html>
